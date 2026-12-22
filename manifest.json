@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Focus Search",
-  "version": "0.4.12",
+  "version": "0.4.13",
   "background": {
     "service_worker": "library-menu.js"
   },

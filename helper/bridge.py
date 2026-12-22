@@ -24,8 +24,8 @@ LIMIT = 200 * 1024 * 1024
 
 def send(**data):
     raw = json.dumps(data, ensure_ascii=False).encode()
-    sys.stdout.buffer.write(struct.pack("<I", len(raw)) + raw)
-    sys.stdout.buffer.flush()
+    protocol_output.write(struct.pack("<I", len(raw)) + raw)
+    protocol_output.flush()
 
 
 def receive():
@@ -412,6 +412,11 @@ if __name__ == "__main__":
     import msvcrt
     for pipe in (sys.stdin, sys.stdout):
         msvcrt.setmode(pipe.fileno(), os.O_BINARY)
+    # Only framed Native Messaging responses may reach Chrome. MuPDF and
+    # other dependencies can print diagnostics even on successful conversions.
+    protocol_output = os.fdopen(os.dup(sys.stdout.fileno()), "wb")
+    with open(os.devnull, "wb") as sink:
+        os.dup2(sink.fileno(), sys.stdout.fileno())
     try:
         main()
     except EOFError:

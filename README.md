@@ -2,6 +2,10 @@
 
 Focus Search 是一款开源 Chrome 扩展。你可以从新标签页发起搜索，在网页上划选书名查馆藏，或把论文整理成 Markdown。
 
+[下载插件 ZIP](https://github.com/xwyyy1207/focus-search/archive/refs/heads/main.zip) · [安装、更新与常见问题](GUIDE.md)
+
+**0.4.13** 已修复部分 EPUB 转 PDF 时本地助手断开的问题。旧用户请将新版文件覆盖到原插件目录，包括 `helper`，然后在 Chrome 中重新加载。
+
 ## 快速开始
 
 1. 下载仓库 ZIP 并解压，或克隆仓库。保留这个目录。
@@ -19,14 +23,7 @@ Focus Search 是一款开源 Chrome 扩展。你可以从新标签页发起搜�
 
 ## 文件工具（可选，Windows）
 
-在项目根目录打开 PowerShell，使用已安装的 Python 3.11 或 3.12 运行以下命令。
-
-```powershell
-python -m pip install requests pywin32 pypdf Markdown PyMuPDF Pillow
-.\helper\install.ps1
-```
-
-安装脚本为当前用户注册 Chrome Native Messaging 主机，使用当前项目路径计算扩展 ID。移动目录后请重新运行。安装后重新加载扩展，输入 `/md` 或拖入文件。可先用文字版 PDF 测试本地提取，再尝试合并、拆分或旋转 PDF。
+请按[新手指南](GUIDE.md)配置独立 Python 环境并注册助手。安装后在新标签页输入 `/md` 或拖入文件。EPUB 转 PDF 在本机完成，无需 MinerU Token。
 
 部分转换需要额外组件，仓库未附带这些程序。引擎目录为 `%LOCALAPPDATA%\FocusSearch\engines`。音视频处理使用其中的 `ffmpeg.exe`，文档格式转换使用 `pypandoc/files/pandoc.exe`。图片 OCR 需要带中英文语言包的 Tesseract，可设置 `TESSERACT_CMD` 或添加到 PATH。语音转写还需要 faster-whisper 等依赖及模型。
 
