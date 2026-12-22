@@ -7,6 +7,25 @@
   const status = document.querySelector("#status-message");
 
   let selectedEngine = getSearchEngineOrDefault(DEFAULT_ENGINE_ID);
+  const scopes = document.querySelector("#library-scopes");
+  const defaultPlaceholder = input.placeholder;
+  let scope = "catalog";
+
+  function changeScope(key) {
+    scope = key;
+    input.placeholder = PKU.scopes[key][1];
+    for (const button of scopes.children) {
+      button.setAttribute("aria-pressed", String(button.dataset.scope === key));
+    }
+  }
+  for (const [key, [name]] of Object.entries(PKU.scopes)) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.dataset.scope = key;
+    button.textContent = name;
+    button.onclick = () => { changeScope(key); input.focus(); };
+    scopes.append(button);
+  }
 
   function renderMenu() {
     menu.innerHTML = SEARCH_ENGINES.map((engine) => `
@@ -23,6 +42,9 @@
     selectedEngine = engine;
     logo.src = engine.logo;
     logo.alt = engine.name;
+    scopes.hidden = engine.id !== "pku";
+    if (scopes.hidden) input.placeholder = defaultPlaceholder;
+    else changeScope(scope);
     menu.querySelectorAll(".platform-option").forEach((option) => {
       option.setAttribute("aria-selected", String(option.dataset.engineId === engine.id));
     });
@@ -41,7 +63,15 @@
       input.focus();
       return;
     }
-    window.location.assign(selectedEngine.buildUrl(query));
+    const shortcut = query.match(/^\/pku(?:\s+(.+))?$/i);
+    if (shortcut) {
+      updateSelectedEngine(getSearchEngineOrDefault("pku"));
+      changeScope("catalog");
+      input.value = shortcut[1] || "";
+      setMenuOpen(false);
+      if (!input.value) return input.focus();
+    }
+    window.location.assign(selectedEngine.buildUrl(input.value.trim(), scope));
   });
 
   trigger.addEventListener("click", () => setMenuOpen(menu.hidden));

@@ -14,3 +14,12 @@ coverage/
 .vscode/
 work/
 outputs/
+
+__pycache__/
+*.py[cod]
+.venv/
+*.token
+credentials*.json
+secrets*.json
+FocusInbox/
+engines/

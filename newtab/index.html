@@ -6,10 +6,12 @@
     <title>Focus Search</title>
     <link rel="icon" type="image/svg+xml" href="../assets/brand/focus-research-favicon.svg" />
     <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./appearance.css" />
   </head>
   <body>
     <main class="search-page">
       <div class="search-stage">
+        <div class="today"><time id="today-clock"></time><span></span><time id="today-date"></time></div>
         <div class="brand-line" aria-label="(｡•̀ᴗ-)✧ Focus Search">
           <span class="kaomoji" aria-hidden="true">(｡•̀ᴗ-)✧</span>
           <span class="product-name">Focus Search</span>
@@ -32,12 +34,15 @@
             id="query-input"
             name="q"
             type="search"
-            placeholder="Search..."
+            placeholder="搜索或拖入文件"
             autocomplete="off"
             spellcheck="false"
             aria-label="搜索关键词"
           />
 
+          <button id="md-trigger" type="button" title="文件工具（/md）" aria-label="文件工具">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M20 11 11 20a6 6 0 0 1-8-8L13 2a4 4 0 0 1 6 6L9 18a2 2 0 0 1-3-3L15 6"/></svg>
+          </button>
           <button class="submit-button" type="submit" aria-label="开始搜索">
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <circle cx="10.8" cy="10.8" r="6.6"></circle>
@@ -48,6 +53,7 @@
           <div class="platform-menu" id="platform-menu" role="listbox" aria-label="搜索平台" hidden></div>
         </form>
 
+        <div id="library-scopes" role="group" aria-label="北京大学图书馆检索范围" hidden></div>
         <div class="shortcuts" id="shortcuts" aria-label="自定义快捷入口"></div>
         <p class="status-message" id="status-message" role="status" aria-live="polite"></p>
       </div>
@@ -65,6 +71,12 @@
           <span>网址</span>
           <input id="shortcut-url" type="url" placeholder="https://example.com" autocomplete="off" required />
         </label>
+        <div class="icon-editor">
+          <div id="icon-sample"></div>
+          <button type="button" id="choose-icon">选择图片</button>
+          <button type="button" id="auto-icon">恢复自动</button>
+          <input hidden type="file" id="custom-icon" accept="image/png,image/jpeg,image/webp,image/x-icon">
+        </div>
         <p class="shortcut-form-error" id="shortcut-form-error" role="alert"></p>
         <div class="shortcut-dialog-actions">
           <button type="button" class="dialog-secondary" id="shortcut-cancel">取消</button>
@@ -78,8 +90,104 @@
       <button type="button" data-shortcut-action="delete">删除</button>
     </div>
 
+    <script src="./pku.js"></script>
     <script src="./search-engines.js"></script>
     <script src="./app.js"></script>
     <script src="./shortcuts.js"></script>
+    <dialog id="md-panel" aria-labelledby="md-title">
+      <header><strong id="md-title">文件工具</strong><button id="md-close" aria-label="关闭">×</button></header>
+      <fieldset id="md-inputs">
+        <input hidden id="md-files" type="file" multiple>
+        <button id="md-pick">＋ 选择或拖入文件<small>可一次选择多个文件，选好后再决定怎么处理</small></button>
+        <div id="file-guide" role="group" aria-label="按类型选择文件">
+          <button type="button" data-kinds="pdf">
+            <svg viewBox="0 0 24 24" style="color:#b54d4a"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8m-8 4h5"/></svg>
+            <b>PDF</b><span>合并、拆分、压缩、转 Markdown</span>
+          </button>
+          <button type="button" data-kinds="word textfile">
+            <svg viewBox="0 0 24 24" style="color:#366db0"><path d="M4 7V4h16v3M12 4v16m-4 0h8"/></svg>
+            <b>文档</b><span>Word 与 Markdown 互转、导出 PDF</span>
+          </button>
+          <button type="button" data-kinds="book">
+            <svg viewBox="0 0 24 24" style="color:#a66b26"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></svg>
+            <b>电子书</b><span>EPUB 转 PDF、打开阅读版</span>
+          </button>
+          <button type="button" data-kinds="image">
+            <svg viewBox="0 0 24 24" style="color:#23816b"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m4 19 5-5 3 3 5-6 4 5"/></svg>
+            <b>图片</b><span>识别文字、压缩、合成 PDF</span>
+          </button>
+          <button type="button" data-kinds="video audio">
+            <svg viewBox="0 0 24 24" style="color:#7760b0"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m10 9 5 3-5 3Z"/></svg>
+            <b>音视频</b><span>转 MP4、提取音频、生成字幕</span>
+          </button>
+        </div>
+        <div id="md-content" hidden>
+        <div class="md-line"><span id="md-count"></span><button id="md-clear">清空</button></div>
+        <ul id="md-list"></ul>
+        <div class="file-options">
+        <select id="md-engine" aria-label="处理方式"></select>
+        <input id="md-range" aria-label="提取页码" placeholder="页码，如 1-3, 5" hidden>
+        <select id="md-target" aria-label="转换后打开">
+          <option value="local">下载到本机</option>
+          <option value="preview">预览 Markdown</option>
+          <option value="obsidian">Obsidian 新建笔记</option>
+          <option value="codex">打开 Codex · 复制资料路径</option>
+          <option value="https://chatgpt.com/">ChatGPT 网页</option>
+          <option value="https://claude.ai/new">Claude 网页</option>
+          <option value="https://gemini.google.com/app">Gemini 网页</option>
+          <option value="https://chat.deepseek.com/">DeepSeek 网页</option>
+          <option value="https://www.kimi.com/">Kimi 网页</option>
+          <option value="https://www.doubao.com/chat/">豆包网页</option>
+        </select>
+        </div>
+        <label id="cache-wrap" class="md-check"><input id="md-cache" type="checkbox" checked style="height:auto;flex:none">复用相同文件的转换结果</label>
+        <small id="md-destination"></small>
+        </div>
+        <details id="md-settings" hidden style="margin:12px 0">
+          <summary style="cursor:pointer" id="md-summary">MinerU 设置</summary>
+        <div class="md-line"><label for="md-token">MinerU Token</label><a href="https://mineru.net/apiManage/token" target="_blank" rel="noopener noreferrer">获取 Token ↗</a></div>
+        <input type="password" id="md-token" autocomplete="off" placeholder="首次填写后保存在本机">
+        <div class="md-line"><small id="md-vault">仅在个人电脑上保存</small><button id="md-save">保存到本机</button><button id="md-forget" hidden>移除</button></div>
+        </details>
+      </fieldset>
+      <small id="md-privacy"></small><small id="md-time" role="status"></small>
+      <div id="md-result" hidden><small id="md-path"></small><button id="md-copy">复制下载路径</button><button id="md-text" hidden>复制全文</button></div>
+      <div id="md-info" role="status"></div>
+      <footer><button id="md-folder">打开下载位置</button><button id="md-stop" hidden>停止</button><button id="md-run">上传并转换</button></footer>
+    </dialog>
+    <button type="button" id="customize" aria-label="自定义新标签页" title="自定义新标签页" aria-haspopup="dialog">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="m4 16 12-12a2 2 0 0 1 3 0l1 1a2 2 0 0 1 0 3L8 20l-5 1zM14 6l4 4"/></svg>
+    </button>
+    <dialog id="appearance" aria-labelledby="appearance-title">
+      <header><strong id="appearance-title">自定义新标签页</strong><button id="dismiss-theme" aria-label="取消更改">×</button></header>
+      <div class="theme-options" role="group" aria-label="纯色背景">
+        <button data-color="#ffffff" aria-label="纯白"></button>
+        <button data-color="#f7f1e8" aria-label="米白"></button>
+        <button data-color="#e2efe8" aria-label="浅绿"></button>
+        <button data-color="#e2eaf6" aria-label="雾蓝"></button>
+        <button data-color="#ebe6f7" aria-label="浅紫"></button>
+        <button data-color="#232934" aria-label="深灰"></button>
+        <label id="custom-color" title="自定义颜色">＋<input id="bg-color" type="color" aria-label="自定义颜色" value="#ffffff"></label>
+      </div>
+      <input id="wallpaper" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+      <button id="choose-photo">从电脑选择图片</button>
+      <div id="photo-options" hidden>
+        <label>柔化程度<input type="range" min="0" max="24" id="soften"></label>
+        <label>取景位置<input type="range" min="0" max="100" id="position"></label>
+        <label>背景遮罩<input type="range" min="0" max="80" step="5" id="shade"></label>
+        <label>使用浅色文字<input type="checkbox" id="light-ink"></label>
+      </div>
+      <p id="theme-note" role="status">图片仅保存在本机浏览器。</p>
+      <label class="shortcut-setting">快捷方式
+        <select id="shortcut-mode">
+          <option value="smart">固定和常用网站</option>
+          <option value="manual">仅手动添加</option>
+          <option value="hidden">隐藏快捷方式</option>
+        </select>
+      </label>
+      <footer><button id="reset-theme">恢复默认</button><button id="save-theme">完成</button></footer>
+    </dialog>
+    <script src="./appearance.js"></script>
+    <script src="./mineru.js"></script>
   </body>
 </html>

@@ -2,24 +2,21 @@
 
 标记说明：`[x]` 表示已通过当前环境的静态检查；`[ ]` 表示必须加载到真实 Chrome 后人工确认。未经人工确认的项目不视为通过。
 
-## 静态检查
+## 0.4.12 回归检查
 
-- [x] `manifest.json` 可解析，使用 Manifest V3。
-- [x] `chrome_url_overrides.newtab` 指向 `newtab/index.html`。
-- [x] Manifest 仅申请 `storage` 权限。
-- [x] 四个平台配置均存在，且本地小图标路径可解析。
-- [x] 三个平台 Content Script 的匹配范围独立配置。
-- [x] 搜索使用当前标签页 `window.location.assign`，未使用 `window.open`、Tabs API 或历史记录改写。
-- [x] 当前源码扫描未发现 API Key、Token、Cookie、密码或调试 `console` 输出。
-- [x] `node --check` 已检查所有 JavaScript 文件。
+- [ ] 核对 manifest.json 中的权限、可选站点授权和撤销流程。
+- [ ] 测试北大图书馆六类检索，检查书名号、ISBN 和划词浮条。
+- [ ] 对比 PDF 本地提取与云端转换，检查 Markdown 内容及图片目录。
+- [ ] 用公开测试文件验证 AI 网页附件和手动添加流程。
+- [ ] 验证未安装本地助手时仍可使用搜索和专注模式。
 
 ## 新标签页与搜索
 
 - [ ] 新标签页正常打开，显示 `(｡•̀ᴗ-)✧ Focus Search`。
-- [ ] 搜索框和下拉菜单布局正常，四个平台可以切换。
+- [ ] 搜索框和下拉菜单布局正常，五个平台可以切换。
 - [ ] 切换平台后 Logo 正确更新且关键词保留。
 - [ ] Google、小红书、知乎、Bilibili 搜索跳转正常。
-- [ ] 从搜索结果逐级后退，最终可回到 Focus Search（需分别测试四个平台）。
+- [ ] 从搜索结果逐级后退，最终可回到 Focus Search（需分别测试五个平台）。
 - [ ] 地址栏输入网址、默认搜索、前进后退、打开和关闭标签页不受影响。
 
 ## 自定义快捷入口

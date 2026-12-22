@@ -13,3 +13,10 @@ input { position: absolute; opacity: 0; pointer-events: none; }
 input:checked + .switch { background: #ff2442; }
 input:checked + .switch::after { transform: translateX(16px); }
 .status { min-height: 16px; margin: 12px 0 0; color: #777982; font-size: 11px; }
+#enable-search{width:100%;margin:16px 0 4px;padding:9px;border:0;border-radius:8px;color:#164981;background:#e8f2ff;font:inherit;font-size:14px;cursor:pointer}
+#enable-search:hover{background:#d6e9ff}
+section{border-top:1px solid #e5e7eb;margin-top:16px;padding-top:14px;font-size:14px}
+section .hint{line-height:1.6;font-size:12px}
+#remember-search{width:100%;margin-top:10px;padding:9px;border:0;border-radius:8px;color:white;background:#205faf;cursor:pointer;overflow-wrap:anywhere}
+#remember-search:disabled{background:#edf6f2;color:#215f50;cursor:default}
+#enable-search{margin-top:6px}

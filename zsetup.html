@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<title>Focus Search · Z-Library 设置</title>
+<style>
+body{background:#f5f7fa;color:#142d42;font:16px/1.65 "Microsoft YaHei",sans-serif}
+main{max-width:500px;margin:10vh auto;background:white;padding:36px;border-radius:20px}
+small{color:#246859;font-weight:bold}h1{font-size:24px;margin:6px 0}
+p{font-size:14px;color:#546474}input,button{font:inherit;padding:10px 14px;border-radius:9px}
+input{width:100%;box-sizing:border-box;border:1px solid #bbc7d3;margin:6px 0 18px}
+button{border:0;background:#166654;color:white;cursor:pointer}
+</style>
+<main><small>Focus Search</small><h1>Z-Library 查询设置</h1>
+<p>粘贴你信任的站点首页或搜索结果链接。仅在本机保存网站来源，搜索路径为 /s/检索词。以后可在扩展程序选项中修改。</p>
+<form>
+<label>站点网址<input id="site" type="url" required placeholder="https://" autocomplete="off"></label>
+<label>书名、作者或 ISBN（可选）<input id="query" autocomplete="off"></label>
+<button>保存设置</button>
+<p id="status" role="status"></p></form></main>
+<script src="zsearch.js"></script><script src="zsetup.js"></script></html>

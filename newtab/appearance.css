@@ -1,0 +1,76 @@
+@media (max-height: 530px) { .brand-line {margin-bottom: 32px} }
+.search-page[data-bg="solid"] {background:var(--paper)}
+.search-page[data-bg="photo"] {overflow:clip}
+.search-page[data-bg="photo"]::before {
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(var(--veil),var(--veil)),var(--picture) var(--pos) var(--pos) / cover no-repeat;
+  filter:blur(var(--blur));transform:scale(var(--scale));
+}
+.search-page.paper-white .brand-line {color:#303134}
+.search-page.paper-white .kaomoji {color:#52565e}
+.search-page.paper-white .site-badge.has-image,
+.search-page.paper-white .site-badge.plus {background:#f1f3f4;box-shadow:none}
+.search-page.light-ink :is(.brand-line,.kaomoji,.today,.shortcut-chip,.shortcut-add,.status-message) {
+  color:white;text-shadow:0 1px 5px #0008;
+}
+.search-page.light-ink .today span {background:#fff}
+.search-page.light-ink .site-badge {text-shadow:none}
+#customize {
+  position:fixed;right:20px;bottom:18px;width:42px;height:42px;display:grid;place-items:center;
+  border:1px solid #26384e0d;background:#fffffff2;color:#405065;border-radius:50%;
+  box-shadow:0 2px 9px #1e3c5326;cursor:pointer
+}
+#customize:hover {background:#edf3ff}
+#appearance {
+  color:#29313b;border:1px solid #dae0e7;box-shadow:0 6px 26px #23324020;
+  border-radius:22px;width:min(326px,94vw);padding:20px;margin:auto 16px 16px auto;
+  max-height:calc(100dvh - 32px);font-size:14px
+}
+#appearance::backdrop {background:transparent}
+#appearance [hidden] {display:none}
+#appearance :is(header,footer,label) {display:flex;align-items:center;justify-content:space-between;gap:12px}
+#appearance header {font-size:17px}
+#appearance button {border:0;cursor:pointer;background:none;color:#355375;padding:8px 12px;border-radius:20px}
+#appearance button:hover {background:#edf3fa}
+#appearance #dismiss-theme {font-size:22px;padding:0;width:32px;height:32px;color:#606974}
+.theme-options {display:flex;align-items:center;justify-content:space-between;margin:19px 2px 22px}
+#appearance .theme-options button,#appearance #custom-color {
+  position:relative;border:1px solid #19294324; width:30px; height:30px;padding:0;
+  border-radius:50%;cursor:pointer;display:grid;place-items:center;color:#425971;
+  margin:0;font-size:19px;line-height:1
+}
+#appearance .theme-options button[aria-pressed="true"], #appearance #custom-color.selected {
+  outline:2px solid #3c6794;outline-offset:3px
+}
+#appearance #custom-color {background:#f6f8fb}
+#appearance #custom-color:focus-within {box-shadow:0 0 0 3px #aac8e8}
+#appearance #bg-color {position:absolute;inset:0;opacity:0;height:100%;width:100%;padding:0}
+#appearance #photo-options {margin:16px 0}
+#appearance label {margin:12px 0}
+#appearance input {flex:none;accent-color:#365f89;cursor:pointer;outline-offset:2px}
+
+#light-ink {width:18px;height:18px}
+#appearance input[type="range"] {width:58%;padding:0}
+#appearance #choose-photo {border:1px solid #c0d0df;width:100%;padding:10px}
+#theme-note {font-size:12px;color:#657585;margin:12px 0 16px}
+#appearance #save-theme {background:#335a80;color:white;padding:9px 23px}
+#appearance button:disabled {opacity:.55}
+@media (max-width:500px) {
+  #customize {right:12px;bottom:12px;width:38px;height:38px}
+  #appearance {margin:auto auto 10px}
+}
+
+#appearance .shortcut-setting {border-top:1px solid #e3e7ed;padding-top:14px;margin-bottom:20px}
+#shortcut-mode {font:inherit;color:#344765;border:1px solid #cbd5e1;border-radius:8px;padding:7px;background:white;cursor:pointer}
+#shortcuts[hidden] {display:none}
+#shortcuts {width:min(996px, 100vw - 56px);max-width:none;position:relative;left:50%;transform:translateX(-50%);overflow-x:auto;justify-content:safe center;flex-wrap:nowrap;margin-top:22px}
+#shortcuts .site-badge {width:48px;height:48px;border-radius:50%}
+#shortcuts .shortcut-favicon {width:25px;height:25px}
+#shortcuts :is(a,button) {border-radius:12px;font-size:13px}
+#shortcuts :is(a,button):hover {background:rgba(128,128,128,.12)}
+#shortcuts :is(a,button):hover .site-badge {transform:none;box-shadow:none}
+.search-page.paper-white #shortcuts .plus {background:#d3e3fd;color:#174679}
+
+#shortcuts .site-badge:not(.has-image):not(.plus){background:#f1f3f4;color:#495361;font-size:20px;box-shadow:none}
+#shortcuts [hidden]{display:none}
+@media(max-width:655px){#shortcuts :is(.shortcut-chip,.shortcut-add){flex-basis:72px;max-width:72px;font-size:12px;padding-inline:1px}}

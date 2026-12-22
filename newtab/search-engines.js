@@ -10,6 +10,12 @@ const SEARCH_ENGINES = Object.freeze([
     buildUrl: (query) => `https://www.google.com/search?q=${encodeURIComponent(query)}`
   },
   {
+    id: "pku",
+    name: "北大图书馆",
+    logo: "../assets/logos/library.svg",
+    buildUrl: PKU.search
+  },
+  {
     id: "xiaohongshu",
     name: "小红书",
     logo: "../assets/logos/xiaohongshu.png",
